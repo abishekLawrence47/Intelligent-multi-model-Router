@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #eef1f5;
+  font-family: Arial, sans-serif;
+  color: #111;
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 24px;
+  margin: 0;
+}
+
+h1 {
+  text-align: center;
+  font-size: 44px;
+  margin: 10px 0 30px;
+  font-weight: 800;
+  color: #000;
+}
+
+h2,
+h3,
+h4 {
+  margin-top: 0;
+}
+
+.prompt-box {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  margin-bottom: 26px;
+}
+
+.prompt-box textarea {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid #d3d3d3;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.button-row {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.button-row button,
+.tab-buttons button {
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.button-row button {
+  padding: 14px 20px;
+  font-size: 16px;
+}
+
+.button-row button:hover,
+.tab-buttons button:hover {
+  opacity: 0.92;
+}
+
+.model-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.model-card-header {
+  background: #fff;
+  border-radius: 16px;
+  min-height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.selected-model {
+  box-shadow: 0 0 0 3px #111 inset, 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.meta-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.details-card,
+.scoring-card {
+  border: 1px solid #ececec;
+}
+
+.details-card p,
+.meta-card p,
+.meta-card li {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.result-card,
+.compare-wrapper {
+  width: 100%;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 14px;
+}
+
+.tab-buttons button {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.tab-buttons .active-tab {
+  background: #111;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.response-box,
+.compare-content {
+  width: 100%;
+  background: #0b1736;
+  color: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  overflow-x: auto;
+  text-align: left;
+}
+
+.response-box {
+  min-height: 320px;
+}
+
+.compare-content {
+  min-height: 180px;
+}
+
+.response-box pre,
+.compare-content pre {
+  background: #1b2030;
+  color: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 15px;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.response-box code,
+.compare-content code {
+  font-family: Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.response-box p,
+.response-box li,
+.response-box h1,
+.response-box h2,
+.response-box h3,
+.response-box strong,
+.response-box ol,
+.response-box ul,
+.compare-content p,
+.compare-content li,
+.compare-content h1,
+.compare-content h2,
+.compare-content h3,
+.compare-content strong,
+.compare-content ol,
+.compare-content ul {
+  color: #fff;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.response-box ul,
+.response-box ol,
+.compare-content ul,
+.compare-content ol {
+  padding-left: 24px;
+}
+
+.compare-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.compare-column {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 14px;
+  background: #f9f9f9;
+}
+
+.compare-head {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e7e7e7;
+}
+
+.compare-head p {
+  margin: 6px 0;
+}
+
+.compare-section {
+  margin-bottom: 14px;
+}
+
+.compare-section h4 {
+  margin-bottom: 8px;
+}
+
+.error {
+  color: red;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+@media (max-width: 1100px) {
+  .compare-grid,
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .app-container {
+    padding: 16px;
+  }
+}
